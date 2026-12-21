@@ -45,7 +45,6 @@
       background-size: 20px 20px;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar for horizontal tab bar */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -53,11 +52,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Smooth card transitions */
-    .itinerary-card {
-      transition: background-color 0.2s ease, opacity 0.2s ease;
-    }
-    /* Toast animation */
     @keyframes slideUpFade {
       from { opacity: 0; transform: translate(-50%, 16px); }
       to { opacity: 1; transform: translate(-50%, 0); }
@@ -67,20 +61,16 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen pb-28 sm:pb-16">
+<body class="font-sans antialiased min-h-screen pb-24 sm:pb-16">
 
   <!-- Top Header -->
-  <header class="bg-white/85 backdrop-blur-md border-b border-[#E5DFD3] sticky top-0 z-30">
+  <header class="bg-white/90 backdrop-blur-md border-b border-[#E5DFD3] sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-fujiLight text-fuji tracking-wide">
               日本跨年自由行
-            </span>
-            <span id="saveStatus" class="inline-flex items-center gap-1 text-[11px] text-moss font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-moss inline-block"></span>
-              已自動儲存至本地
             </span>
           </div>
           <h1 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-1 tracking-tight">
@@ -89,31 +79,6 @@
           <p class="text-xs sm:text-sm text-inkMuted mt-0.5">
             2026/12/27 (日) – 2027/01/02 (六)｜7 天 6 夜
           </p>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button onclick="openAddModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-fuji text-white text-xs font-medium shadow-sm hover:bg-[#234B6E] active:scale-95 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-            新增項目
-          </button>
-          <button id="editModeBtn" onclick="toggleEditMode()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#D8D0C1] bg-washi text-ink text-xs font-medium hover:bg-washiDark active:scale-95 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
-            <span id="editModeText">編輯模式</span>
-          </button>
-          <button onclick="exportJSON()" title="匯出 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#D8D0C1] bg-white text-inkMuted text-xs font-medium hover:text-ink hover:bg-washi active:scale-95 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-            <span class="hidden sm:inline">匯出</span>
-          </button>
-          <label title="匯入 JSON 備份" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#D8D0C1] bg-white text-inkMuted text-xs font-medium hover:text-ink hover:bg-washi active:scale-95 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-            <span class="hidden sm:inline">匯入</span>
-            <input type="file" id="importInput" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
-          </label>
-          <button onclick="openResetModal()" title="重置回預設行程" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-maple/30 bg-mapleLight/60 text-maple text-xs font-medium hover:bg-mapleLight active:scale-95 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
-            <span class="hidden sm:inline">重置</span>
-          </button>
         </div>
       </div>
 
@@ -127,201 +92,89 @@
   <!-- Main Content -->
   <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Flight Summary Banner (Always visible prominently on All / 12/27 / 1/2) -->
+    <!-- Flight Summary Banner -->
     <section id="flightBanner" class="bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
       <div class="bg-gradient-to-r from-fuji to-[#38709E] px-4 py-2 flex items-center justify-between text-white">
         <div class="flex items-center gap-2 text-xs font-semibold tracking-wider">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
           航班資訊｜中華航空 China Airlines
         </div>
-        <button onclick="copyText('去程 12/27 CI0222 18:25 TSA→22:15 HND｜回程 01/02 CI0221 14:15 HND→17:15 TSA', '已複製航班資訊')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-lg transition">
+        <button onclick="copyText('去程 12/27 CI0222 18:25 TSA→22:15 HND｜回程 01/02 CI0221 14:15 HND→17:15 TSA', '已複製航班資訊')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-lg transition">
           複製航班
         </button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EFEBE2]">
         <!-- Outbound -->
-        <div class="p-3.5 sm:p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-fujiLight text-fuji">去程</span>
-              <span class="text-xs font-semibold text-ink">12/27 (日)</span>
-              <span class="text-xs font-bold text-fuji ml-1">CI0222</span>
+        <div class="p-3.5 sm:p-4">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-fujiLight text-fuji">去程</span>
+            <span class="text-xs font-semibold text-ink">12/27 (日)</span>
+            <span class="text-xs font-bold text-fuji ml-1">CI0222</span>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5">
+            <div>
+              <div class="text-lg font-bold leading-none text-ink">18:25</div>
+              <div class="text-[11px] text-inkMuted mt-0.5">台北松山 TSA</div>
             </div>
-            <div class="flex items-center gap-2 mt-1.5">
-              <div>
-                <div class="text-lg font-bold leading-none text-ink">18:25</div>
-                <div class="text-[11px] text-inkMuted mt-0.5">台北松山 TSA</div>
-              </div>
-              <div class="flex-1 flex items-center px-2 text-inkMuted">
-                <div class="h-px bg-[#D8D0C1] flex-1"></div>
-                <span class="mx-1.5 text-xs">✈</span>
-                <div class="h-px bg-[#D8D0C1] flex-1"></div>
-              </div>
-              <div class="text-right">
-                <div class="text-lg font-bold leading-none text-ink">22:15</div>
-                <div class="text-[11px] text-inkMuted mt-0.5">東京羽田 HND</div>
-              </div>
+            <div class="flex-1 flex items-center px-2 text-inkMuted">
+              <div class="h-px bg-[#D8D0C1] flex-1"></div>
+              <span class="mx-1.5 text-xs">✈</span>
+              <div class="h-px bg-[#D8D0C1] flex-1"></div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold leading-none text-ink">22:15</div>
+              <div class="text-[11px] text-inkMuted mt-0.5">東京羽田 HND</div>
             </div>
           </div>
         </div>
         <!-- Return -->
-        <div class="p-3.5 sm:p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-mapleLight text-maple">回程</span>
-              <span class="text-xs font-semibold text-ink">01/02 (六)</span>
-              <span class="text-xs font-bold text-maple ml-1">CI0221</span>
+        <div class="p-3.5 sm:p-4">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-mapleLight text-maple">回程</span>
+            <span class="text-xs font-semibold text-ink">01/02 (六)</span>
+            <span class="text-xs font-bold text-maple ml-1">CI0221</span>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5">
+            <div>
+              <div class="text-lg font-bold leading-none text-ink">14:15</div>
+              <div class="text-[11px] text-inkMuted mt-0.5">東京羽田 HND</div>
             </div>
-            <div class="flex items-center gap-2 mt-1.5">
-              <div>
-                <div class="text-lg font-bold leading-none text-ink">14:15</div>
-                <div class="text-[11px] text-inkMuted mt-0.5">東京羽田 HND</div>
-              </div>
-              <div class="flex-1 flex items-center px-2 text-inkMuted">
-                <div class="h-px bg-[#D8D0C1] flex-1"></div>
-                <span class="mx-1.5 text-xs">✈</span>
-                <div class="h-px bg-[#D8D0C1] flex-1"></div>
-              </div>
-              <div class="text-right">
-                <div class="text-lg font-bold leading-none text-ink">17:15</div>
-                <div class="text-[11px] text-inkMuted mt-0.5">台北松山 TSA</div>
-              </div>
+            <div class="flex-1 flex items-center px-2 text-inkMuted">
+              <div class="h-px bg-[#D8D0C1] flex-1"></div>
+              <span class="mx-1.5 text-xs">✈</span>
+              <div class="h-px bg-[#D8D0C1] flex-1"></div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold leading-none text-ink">17:15</div>
+              <div class="text-[11px] text-inkMuted mt-0.5">台北松山 TSA</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Summary Bar -->
-    <div class="flex items-center justify-between bg-washiDark/60 rounded-xl px-3.5 py-2 border border-[#E5DFD3] text-xs">
-      <div class="flex items-center gap-2 text-inkMuted">
-        <span id="viewTitle" class="font-semibold text-ink">全部總覽</span>
-        <span>•</span>
-        <span id="itemCountText">共 0 個項目</span>
-      </div>
-      <div class="text-[11px] text-inkMuted hidden sm:block">
-        所有修改與備註將自動儲存於瀏覽器
-      </div>
-    </div>
-
     <!-- Dynamic Itinerary Container -->
-    <div id="itineraryContainer" class="space-y-6">
+    <div id="itineraryContainer" class="space-y-5">
       <!-- Rendered by JS -->
     </div>
 
   </main>
 
-  <!-- Mobile Bottom Quick Navigation Bar -->
-  <nav class="sm:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-[#E5DFD3] z-30 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-    <button onclick="setFilter('all')" class="flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium" id="m-nav-all">
+  <!-- Mobile Bottom Quick Navigation Bar (Read-only) -->
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-[#E5DFD3] z-30 px-4 py-1.5 flex items-center justify-around shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <button onclick="setFilter('all')" class="flex flex-col items-center py-1 px-3 rounded-lg text-[11px] font-medium" id="m-nav-all">
       <span class="text-base leading-none mb-0.5">🗓</span>
-      <span>總覽</span>
+      <span>全部行程</span>
     </button>
-    <button onclick="setFilter('food')" class="flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium" id="m-nav-food">
+    <button onclick="setFilter('food')" class="flex flex-col items-center py-1 px-3 rounded-lg text-[11px] font-medium" id="m-nav-food">
       <span class="text-base leading-none mb-0.5">🥗</span>
-      <span>餐廳/素食</span>
+      <span>餐廳 / 素食</span>
     </button>
-    <button onclick="openAddModal()" class="flex flex-col items-center justify-center -mt-4 w-12 h-12 rounded-full bg-fuji text-white shadow-lg active:scale-95 transition">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-    </button>
-    <button onclick="setFilter('photo_transport')" class="flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium" id="m-nav-photo_transport">
+    <button onclick="setFilter('photo_transport')" class="flex flex-col items-center py-1 px-3 rounded-lg text-[11px] font-medium" id="m-nav-photo_transport">
       <span class="text-base leading-none mb-0.5">📷</span>
-      <span>拍照/交通</span>
-    </button>
-    <button onclick="toggleEditMode()" class="flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium" id="m-nav-edit">
-      <span class="text-base leading-none mb-0.5">✏️</span>
-      <span>編輯</span>
+      <span>拍照 / 交通</span>
     </button>
   </nav>
-
-  <!-- Add / Edit Item Modal -->
-  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-[#E5DFD3] overflow-hidden animate-in">
-      <div class="flex items-center justify-between px-5 py-3.5 bg-washi border-b border-[#E5DFD3]">
-        <h2 id="modalTitle" class="font-serif text-lg font-bold text-ink">新增行程項目</h2>
-        <button onclick="closeItemModal()" class="p-1.5 rounded-lg text-inkMuted hover:bg-washiDark hover:text-ink transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
-        <input type="hidden" id="editItemId" />
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-inkMuted mb-1">日期 *</label>
-            <select id="formDay" required class="w-full rounded-xl border border-[#D8D0C1] bg-washi/50 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-fuji/40">
-              <option value="12/27">12/27 (日) 抵達東京</option>
-              <option value="12/28">12/28 (一) 河口湖</option>
-              <option value="12/29">12/29 (二) 下吉田→橫濱</option>
-              <option value="12/30">12/30 (三) 原宿・澀谷・鐵塔</option>
-              <option value="12/31">12/31 (四) 淺草・晴空塔・跨年</option>
-              <option value="1/1">1/1 (五) 鎌倉・江之島</option>
-              <option value="1/2">1/2 (六) 返程回台</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-inkMuted mb-1">分類 *</label>
-            <select id="formCategory" required class="w-full rounded-xl border border-[#D8D0C1] bg-washi/50 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-fuji/40">
-              <option value="spot">景點行程</option>
-              <option value="food">餐廳 / 美食</option>
-              <option value="veg_food">素食餐廳</option>
-              <option value="photo">拍照點</option>
-              <option value="transport">交通 / 車次</option>
-              <option value="stay">住宿</option>
-              <option value="flight">航班</option>
-              <option value="other">其他</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-3">
-          <div class="col-span-1">
-            <label class="block text-xs font-semibold text-inkMuted mb-1">時間 / 標籤</label>
-            <input type="text" id="formTime" placeholder="例：12:30" class="w-full rounded-xl border border-[#D8D0C1] bg-washi/50 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-fuji/40" />
-          </div>
-          <div class="col-span-2">
-            <label class="block text-xs font-semibold text-inkMuted mb-1">標題名稱 *</label>
-            <input type="text" id="formTitle" required placeholder="輸入景點、餐廳或項目名稱" class="w-full rounded-xl border border-[#D8D0C1] bg-washi/50 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-fuji/40" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-inkMuted mb-1">詳細內容說明</label>
-          <textarea id="formDescription" rows="2" placeholder="輸入行程細節、營業時間或分組資訊..." class="w-full rounded-xl border border-[#D8D0C1] bg-washi/50 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-fuji/40"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-inkMuted mb-1">Google Maps 連結（選填）</label>
-          <input type="url" id="formMapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full rounded-xl border border-[#D8D0C1] bg-washi/50 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-fuji/40" />
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#EFEBE2]">
-          <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-xl border border-[#D8D0C1] text-sm font-medium text-inkMuted hover:bg-washi transition">
-            取消
-          </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-fuji text-white text-sm font-semibold hover:bg-[#234B6E] shadow-sm transition">
-            儲存更新
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Reset Confirmation Modal (Custom, no confirm()) -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-[#E5DFD3] p-5 text-center">
-      <div class="w-12 h-12 rounded-full bg-mapleLight text-maple flex items-center justify-center mx-auto mb-3 text-xl">
-        ⚠️
-      </div>
-      <h3 class="font-serif text-lg font-bold text-ink">重置回預設行程？</h3>
-      <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
-        這將會清除您在本地瀏覽器新增或編輯的所有變更，並還原成原始的 7 天 6 夜行程。建議先「匯出 JSON」備份。
-      </p>
-      <div class="flex items-center justify-center gap-2.5 mt-5">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-[#D8D0C1] text-sm font-medium text-inkMuted hover:bg-washi transition">
-          取消
-        </button>
-        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-maple text-white text-sm font-semibold hover:bg-[#9B3B2D] shadow-sm transition">
-          確定重置
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-ink text-white text-xs font-medium shadow-lg flex items-center gap-2 whitespace-nowrap toast-anim">
@@ -329,9 +182,6 @@
   </div>
 
   <script>
-    // Storage key for localStorage
-    const STORAGE_KEY = 'tokyo_fuji_kamakura_2026_v1';
-
     // Day metadata
     const DAYS_META = {
       '12/27': { label: '12/27 (日)', theme: '抵達東京', icon: '🛬' },
@@ -343,194 +193,136 @@
       '1/2':   { label: '1/2 (六)',   theme: '返程回台', icon: '🛫' },
     };
 
-    // Category styling badges
-    const CATEGORY_META = {
-      flight:    { label: '航班',     bg: 'bg-fujiLight',  text: 'text-fuji',  icon: '✈️' },
-      transport: { label: '交通',     bg: 'bg-[#EBF2F7]',  text: 'text-[#2D5F8A]', icon: '🚆' },
-      spot:      { label: '景點',     bg: 'bg-goldLight',  text: 'text-[#9E6B24]', icon: '📍' },
-      food:      { label: '餐廳',     bg: 'bg-mapleLight', text: 'text-maple', icon: '🍜' },
-      veg_food:  { label: '素食名單', bg: 'bg-mossLight',  text: 'text-moss',  icon: '🥗' },
-      photo:     { label: '拍照點',   bg: 'bg-[#F3EDF7]',  text: 'text-[#6A4C93]', icon: '📷' },
-      stay:      { label: '住宿',     bg: 'bg-[#EFECE6]',  text: 'text-[#5C5346]', icon: '🏡' },
-      other:     { label: '其他',     bg: 'bg-washiDark',  text: 'text-inkMuted', icon: '📝' },
-    };
-
-    // Default Itinerary Data (100% preserving all user text, restaurants, times, and Google Maps links)
-    const DEFAULT_ITEMS = [
+    // Final Itinerary Data (Read-Only)
+    const ITINERARY_ITEMS = [
       // 12/27 (日)
       {
-        id: 'd1227-1',
         day: '12/27',
         category: 'flight',
         time: '18:25 → 22:15',
         title: '台北松山 (TSA) → 東京羽田 (HND)',
         description: '中華航空 CI0222',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
 
       // 12/28 (一)
       {
-        id: 'd1228-1',
         day: '12/28',
         category: 'transport',
         time: '全天',
         title: '交通方式：自駕',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1228-2',
         day: '12/28',
         category: 'spot',
         time: '白天行程',
         title: '富士山全景纜車、天上山公園、忍野村、河口湖大石公園',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1228-3',
         day: '12/28',
         category: 'veg_food',
         time: '午餐 10:30–17:00',
         title: '河口湖旁邊 紅葉亭',
         description: '葷素餐廳（10:30–17:00）',
-        mapUrl: 'https://maps.app.goo.gl/wvxFcxRpY4i5x4g76?g_st=il',
-        note: '',
-        done: false
+        mapUrl: 'https://maps.app.goo.gl/wvxFcxRpY4i5x4g76?g_st=il'
       },
       {
-        id: 'd1228-4',
         day: '12/28',
         category: 'food',
         time: '晚餐',
         title: '吉田市隨意吃',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1228-5',
         day: '12/28',
         category: 'stay',
         time: '住宿',
         title: 'Nishiura stay Naka Fuji 西裏ステイ なか富士',
         description: '',
-        mapUrl: 'https://maps.app.goo.gl/KfJzg16gjmoV8R3c7',
-        note: '',
-        done: false
+        mapUrl: 'https://maps.app.goo.gl/KfJzg16gjmoV8R3c7'
       },
 
       // 12/29 (二)
       {
-        id: 'd1229-0',
         day: '12/29',
         category: 'photo',
         time: '第一個行程',
         title: '下吉田便利店',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1229-1',
         day: '12/29',
         category: 'food',
         time: '早午餐',
         title: '吉田市隨意吃',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1229-2',
         day: '12/29',
         category: 'spot',
         time: '行程',
         title: '新倉山淺間公園、本町通商店街、橫濱港未來',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1229-3',
         day: '12/29',
         category: 'transport',
         time: '14:21 → 15:34',
         title: '富士回遊 32 號｜下吉田站 → 八王子站',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1229-4',
         day: '12/29',
         category: 'food',
         time: '晚餐',
         title: '阿夫利 (AFURI) 橫濱 Joinus 店',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
 
       // 12/30 (三)
       {
-        id: 'd1230-1',
         day: '12/30',
         category: 'spot',
         time: '行程',
         title: '原宿竹下通 + and ST TOKYO、澀谷商圈（十字路口）、增上寺 + 東京鐵塔',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1230-2',
         day: '12/30',
         category: 'food',
         time: 'Molly 午餐 12:30',
         title: 'しゃぶしゃぶ 山笑ふ 表参道店',
         description: '',
-        mapUrl: 'https://maps.app.goo.gl/Tt2i75CEhKzXUGsU6',
-        note: '',
-        done: false
+        mapUrl: 'https://maps.app.goo.gl/Tt2i75CEhKzXUGsU6'
       },
       {
-        id: 'd1230-3',
         day: '12/30',
         category: 'veg_food',
         time: 'Japer 午餐 12:30',
         title: 'Mr. Farmer',
         description: '',
-        mapUrl: 'https://maps.app.goo.gl/PmLhxKF9UwiE21cq6',
-        note: '',
-        done: false
+        mapUrl: 'https://maps.app.goo.gl/PmLhxKF9UwiE21cq6'
       },
       {
-        id: 'd1230-4',
         day: '12/30',
         category: 'veg_food',
         time: '晚餐',
         title: "T'sたんたん グランスタ東京店",
         description: '',
-        mapUrl: 'https://maps.app.goo.gl/uecM6jdKCW4rQs3F7',
-        note: '',
-        done: false
+        mapUrl: 'https://maps.app.goo.gl/uecM6jdKCW4rQs3F7'
       },
       {
-        id: 'd1230-5',
         day: '12/30',
         category: 'photo',
         time: '東京車站拍照點',
@@ -540,93 +332,69 @@
         extraMaps: [
           { label: 'KITTE 花園地圖', url: 'https://maps.app.goo.gl/WZ2SiSV9omLtfLFz9' },
           { label: '丸之內站前廣場地圖', url: 'https://maps.app.goo.gl/WfRvhHgXVCC4aSoz8' }
-        ],
-        note: '',
-        done: false
+        ]
       },
 
       // 12/31 (四)
       {
-        id: 'd1231-1',
         day: '12/31',
         category: 'spot',
         time: '行程',
         title: '淺草寺雷門 + 仲見世通、晴空塔、上野阿美橫丁',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1231-2',
         day: '12/31',
         category: 'food',
         time: '午餐',
         title: '隨意吃',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1231-3',
         day: '12/31',
         category: 'food',
         time: '晚餐 + 跨年',
         title: '小瑜家',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd1231-4',
         day: '12/31',
         category: 'photo',
         time: '晴空塔拍照點',
         title: '駒形橋',
         description: '',
-        mapUrl: 'https://maps.app.goo.gl/CfBbXeRSXYib93HD6',
-        note: '',
-        done: false
+        mapUrl: 'https://maps.app.goo.gl/CfBbXeRSXYib93HD6'
       },
 
       // 1/1 (五)
       {
-        id: 'd0101-1',
         day: '1/1',
         category: 'spot',
         time: '行程',
         title: '鶴岡八幡宮、鎌倉小町通商店街或丸七商店街、灌籃高手巡禮、江之島、湘南の宝石燈季',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd0101-2',
         day: '1/1',
         category: 'food',
         time: '午餐',
         title: '（待定）',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd0101-3',
         day: '1/1',
         category: 'food',
         time: '晚餐',
         title: '（待定）',
         description: '',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       },
       {
-        id: 'd0101-4',
         day: '1/1',
         category: 'veg_food',
         time: '素食餐廳名單',
@@ -638,78 +406,27 @@
           { label: '御成横丁', url: 'https://maps.app.goo.gl/ekbTeRzU44itLtEg6' },
           { label: 'Cotonoha', url: 'https://maps.app.goo.gl/F7Zye4wHfwnHzhuJ6' },
           { label: 'Magokoro 麻心', url: 'https://maps.app.goo.gl/s4FPZ61Xq7CttaEr7' }
-        ],
-        note: '',
-        done: false
+        ]
       },
 
       // 1/2 (六)
       {
-        id: 'd0102-1',
         day: '1/2',
         category: 'flight',
         time: '14:15 → 17:15',
         title: '東京羽田 (HND) → 台北松山 (TSA)',
         description: '中華航空 CI0221',
-        mapUrl: '',
-        note: '',
-        done: false
+        mapUrl: ''
       }
     ];
 
-    // App State
-    let items = [];
-    let currentFilter = 'all'; // 'all', '12/27'...'1/2', 'food', 'photo_transport'
-    let editMode = false;
+    let currentFilter = 'all';
 
-    // Initialize App
     function init() {
-      loadFromStorage();
       renderTabs();
       renderItinerary();
     }
 
-    // LocalStorage Helpers
-    function loadFromStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            items = parsed;
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('讀取本地資料失敗，使用預設行程', e);
-      }
-      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-      saveToStorage(false);
-    }
-
-    function saveToStorage(showPulse = true) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        if (showPulse) {
-          const statusEl = document.getElementById('saveStatus');
-          if (statusEl) {
-            statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></span> 已即時儲存 (${getTimeNow()})`;
-            setTimeout(() => {
-              statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-moss inline-block"></span> 已自動儲存至本地`;
-            }, 2500);
-          }
-        }
-      } catch (e) {
-        showToast('儲存失敗：瀏覽器空間可能已滿');
-      }
-    }
-
-    function getTimeNow() {
-      const d = new Date();
-      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    }
-
-    // Render Filter Tabs
     function renderTabs() {
       const tabsContainer = document.getElementById('filterTabs');
       const tabs = [
@@ -721,8 +438,8 @@
         { id: '12/31', label: '12/31' },
         { id: '1/1', label: '1/1' },
         { id: '1/2', label: '1/2' },
-        { id: 'food', label: '🥗 素食/餐廳清單' },
-        { id: 'photo_transport', label: '📷 拍照點/交通' },
+        { id: 'food', label: '🥗 素食/餐廳' },
+        { id: 'photo_transport', label: '📷 拍照/交通' },
       ];
 
       tabsContainer.innerHTML = tabs.map(t => {
@@ -740,21 +457,14 @@
         `;
       }).join('');
 
-      // Update mobile bottom nav active states
       ['all', 'food', 'photo_transport'].forEach(id => {
         const el = document.getElementById(`m-nav-${id}`);
         if (el) {
-          el.className = `flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium transition ${
+          el.className = `flex flex-col items-center py-1 px-3 rounded-lg text-[11px] font-medium transition ${
             currentFilter === id ? 'text-fuji font-bold' : 'text-inkMuted'
           }`;
         }
       });
-      const mEdit = document.getElementById('m-nav-edit');
-      if (mEdit) {
-        mEdit.className = `flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium transition ${
-          editMode ? 'text-maple font-bold' : 'text-inkMuted'
-        }`;
-      }
     }
 
     function setFilter(filterId) {
@@ -764,40 +474,21 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleEditMode() {
-      editMode = !editMode;
-      const btn = document.getElementById('editModeBtn');
-      const txt = document.getElementById('editModeText');
-      if (editMode) {
-        btn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-maple bg-maple text-white text-xs font-medium shadow-sm active:scale-95 transition';
-        txt.textContent = '結束編輯';
-        showToast('已開啟編輯模式，可快速修改或刪除項目');
-      } else {
-        btn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#D8D0C1] bg-washi text-ink text-xs font-medium hover:bg-washiDark active:scale-95 transition';
-        txt.textContent = '編輯模式';
-      }
-      renderTabs();
-      renderItinerary();
-    }
-
-    // Filter logic
     function getFilteredItems() {
-      if (currentFilter === 'all') return items;
+      if (currentFilter === 'all') return ITINERARY_ITEMS;
       if (currentFilter === 'food') {
-        return items.filter(i => i.category === 'food' || i.category === 'veg_food');
+        return ITINERARY_ITEMS.filter(i => i.category === 'food' || i.category === 'veg_food');
       }
       if (currentFilter === 'photo_transport') {
-        return items.filter(i => i.category === 'photo' || i.category === 'transport' || i.category === 'flight');
+        return ITINERARY_ITEMS.filter(i => i.category === 'photo' || i.category === 'transport' || i.category === 'flight');
       }
-      return items.filter(i => i.day === currentFilter);
+      return ITINERARY_ITEMS.filter(i => i.day === currentFilter);
     }
 
-    // Render Main Itinerary
     function renderItinerary() {
       const container = document.getElementById('itineraryContainer');
       const flightBanner = document.getElementById('flightBanner');
 
-      // Show flight banner prominently on All / 12/27 / 1/2
       if (currentFilter === 'all' || currentFilter === '12/27' || currentFilter === '1/2' || currentFilter === 'photo_transport') {
         flightBanner.classList.remove('hidden');
       } else {
@@ -805,33 +496,6 @@
       }
 
       const filtered = getFilteredItems();
-
-      // Update Summary Bar
-      const filterTitles = {
-        all: '全部總覽',
-        food: '素食 / 餐廳清單',
-        photo_transport: '拍照點 / 交通',
-      };
-      document.getElementById('viewTitle').textContent =
-        filterTitles[currentFilter] || `${currentFilter} ${DAYS_META[currentFilter]?.theme || ''}`;
-
-      const totalCount = filtered.length;
-      document.getElementById('itemCountText').textContent = `共 ${totalCount} 個項目`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#E5DFD3] p-10 text-center">
-            <div class="text-3xl mb-2">📭</div>
-            <p class="text-sm font-medium text-ink">此分類目前沒有行程項目</p>
-            <button onclick="openAddModal()" class="mt-3 px-4 py-2 rounded-xl bg-fuji text-white text-xs font-medium hover:bg-[#234B6E] transition">
-              + 新增第一個項目
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      // Group by day in chronological order
       const dayOrder = ['12/27', '12/28', '12/29', '12/30', '12/31', '1/1', '1/2'];
       let html = '';
 
@@ -843,24 +507,15 @@
 
         html += `
           <section class="bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-            <!-- Day Header (integrated inside the single white card) -->
-            <div class="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4 bg-washi/45 border-b border-[#EFEBE2]">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-white border border-[#E5DFD3] shadow-sm flex items-center justify-center text-base shrink-0">
-                  ${meta.icon}
-                </span>
-                <div>
-                  <h2 class="font-serif text-base sm:text-lg font-bold text-ink leading-tight">
-                    ${meta.label} <span class="text-fuji font-sans font-semibold text-sm sm:text-base ml-1">${meta.theme}</span>
-                  </h2>
-                </div>
-              </div>
-              <button onclick="openAddModal('${dayKey}')" class="shrink-0 text-[11px] font-medium text-fuji bg-fujiLight/70 hover:bg-fujiLight px-2.5 py-1 rounded-lg transition">
-                + 新增當天
-              </button>
+            <div class="flex items-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 bg-washi/45 border-b border-[#EFEBE2]">
+              <span class="w-8 h-8 rounded-xl bg-white border border-[#E5DFD3] shadow-sm flex items-center justify-center text-base shrink-0">
+                ${meta.icon}
+              </span>
+              <h2 class="font-serif text-base sm:text-lg font-bold text-ink leading-tight">
+                ${meta.label} <span class="text-fuji font-sans font-semibold text-sm sm:text-base ml-1">${meta.theme}</span>
+              </h2>
             </div>
 
-            <!-- Day Items (separated cleanly by subtle dividers inside the same card) -->
             <div class="divide-y divide-[#EFEBE2]">
               ${dayItems.map(item => renderCard(item)).join('')}
             </div>
@@ -871,16 +526,14 @@
       container.innerHTML = html;
     }
 
-    // Render Single Item Row inside the Day Card (Minimalist, no extra badges or icons)
     function renderCard(item) {
       const escapedTitle = escapeHtml(item.title);
       const escapedDesc = escapeHtml(item.description || '');
       const escapedTime = escapeHtml(item.time || '');
 
       return `
-        <article class="itinerary-card px-4 py-2.5 sm:px-5 sm:py-3 ${editMode ? 'bg-mapleLight/20' : 'bg-white hover:bg-washi/25'}">
+        <article class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white">
           <div class="flex flex-col min-w-0">
-            <!-- Minimal Header: Time text only -->
             ${escapedTime ? `<div class="text-sm font-semibold text-fuji mb-0.5">${escapedTime}</div>` : ''}
 
             <h3 class="text-base sm:text-lg font-bold text-ink leading-snug">
@@ -889,189 +542,35 @@
 
             ${escapedDesc ? `<p class="text-sm sm:text-base text-inkMuted mt-0.5 leading-snug">${escapedDesc}</p>` : ''}
 
-            <!-- Action Links Row -->
-            <div class="flex items-center flex-wrap gap-2 mt-1.5">
-              ${item.mapUrl ? `
-                <a href="${escapeAttr(item.mapUrl)}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-fujiLight text-fuji text-sm font-semibold hover:bg-[#D9E6F2] active:scale-95 transition">
-                  📍 開啟 Google 地圖
-                </a>
-              ` : ''}
+            ${(item.mapUrl || (Array.isArray(item.extraMaps) && item.extraMaps.length > 0) || item.category === 'veg_food' || item.category === 'food' || item.category === 'photo') ? `
+              <div class="flex items-center flex-wrap gap-2 mt-1.5">
+                ${item.mapUrl ? `
+                  <a href="${escapeAttr(item.mapUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-fujiLight text-fuji text-sm font-semibold hover:bg-[#D9E6F2] active:scale-95 transition">
+                    📍 開啟 Google 地圖
+                  </a>
+                ` : ''}
 
-              ${Array.isArray(item.extraMaps) ? item.extraMaps.map(m => `
-                <a href="${escapeAttr(m.url)}" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-fujiLight text-fuji text-sm font-semibold hover:bg-[#D9E6F2] active:scale-95 transition">
-                  📍 ${escapeHtml(m.label)}
-                </a>
-              `).join('') : ''}
+                ${Array.isArray(item.extraMaps) ? item.extraMaps.map(m => `
+                  <a href="${escapeAttr(m.url)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-fujiLight text-fuji text-sm font-semibold hover:bg-[#D9E6F2] active:scale-95 transition">
+                    📍 ${escapeHtml(m.label)}
+                  </a>
+                `).join('') : ''}
 
-              ${(item.category === 'veg_food' || item.category === 'food' || item.category === 'photo') ? `
-                <button onclick="copyText('${escapeJsStr(item.title)}', '已複製名稱：${escapeJsStr(item.title)}')"
-                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-washi border border-[#E5DFD3] text-inkMuted text-sm font-medium hover:text-ink hover:bg-washiDark active:scale-95 transition">
-                  複製店名
-                </button>
-              ` : ''}
-
-              <div class="flex items-center gap-1 ml-auto">
-                <button onclick="openEditModal('${item.id}')" class="px-2 py-0.5 rounded-lg text-xs font-medium ${editMode ? 'bg-fuji text-white' : 'text-inkMuted hover:bg-washi hover:text-ink'} transition">
-                  編輯
-                </button>
-                <button onclick="deleteItem('${item.id}')" class="px-2 py-0.5 rounded-lg text-xs font-medium ${editMode ? 'bg-maple text-white' : 'text-maple/80 hover:bg-mapleLight hover:text-maple'} transition">
-                  刪除
-                </button>
+                ${(item.category === 'veg_food' || item.category === 'food' || item.category === 'photo') ? `
+                  <button onclick="copyText('${escapeJsStr(item.title)}', '已複製：${escapeJsStr(item.title)}')"
+                          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-washi border border-[#E5DFD3] text-inkMuted text-sm font-medium hover:text-ink hover:bg-washiDark active:scale-95 transition">
+                    複製名稱
+                  </button>
+                ` : ''}
               </div>
-            </div>
+            ` : ''}
           </div>
         </article>
       `;
     }
 
-    // CRUD Operations
-    function deleteItem(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      items = items.filter(i => i.id !== id);
-      saveToStorage();
-      renderItinerary();
-      showToast(`已刪除「${item.title}」`);
-    }
-
-    // Modal Controls
-    function openAddModal(defaultDay = null) {
-      document.getElementById('modalTitle').textContent = '新增行程項目';
-      document.getElementById('editItemId').value = '';
-      document.getElementById('formDay').value = defaultDay || (DAYS_META[currentFilter] ? currentFilter : '12/28');
-      document.getElementById('formCategory').value = currentFilter === 'food' ? 'veg_food' : (currentFilter === 'photo_transport' ? 'photo' : 'spot');
-      document.getElementById('formTime').value = '';
-      document.getElementById('formTitle').value = '';
-      document.getElementById('formDescription').value = '';
-      document.getElementById('formMapUrl').value = '';
-
-      const modal = document.getElementById('itemModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function openEditModal(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-
-      document.getElementById('modalTitle').textContent = '編輯行程項目';
-      document.getElementById('editItemId').value = item.id;
-      document.getElementById('formDay').value = item.day;
-      document.getElementById('formCategory').value = item.category;
-      document.getElementById('formTime').value = item.time || '';
-      document.getElementById('formTitle').value = item.title;
-      document.getElementById('formDescription').value = item.description || '';
-      document.getElementById('formMapUrl').value = item.mapUrl || '';
-
-      const modal = document.getElementById('itemModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeItemModal() {
-      const modal = document.getElementById('itemModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveItemForm(e) {
-      e.preventDefault();
-      const id = document.getElementById('editItemId').value;
-      const data = {
-        day: document.getElementById('formDay').value,
-        category: document.getElementById('formCategory').value,
-        time: document.getElementById('formTime').value.trim(),
-        title: document.getElementById('formTitle').value.trim(),
-        description: document.getElementById('formDescription').value.trim(),
-        mapUrl: document.getElementById('formMapUrl').value.trim(),
-      };
-
-      if (id) {
-        const idx = items.findIndex(i => i.id === id);
-        if (idx !== -1) {
-          items[idx] = { ...items[idx], ...data };
-          showToast('已更新行程項目');
-        }
-      } else {
-        items.push({
-          id: 'custom-' + Date.now(),
-          ...data,
-          done: false
-        });
-        showToast('已新增行程項目');
-      }
-
-      saveToStorage();
-      closeItemModal();
-      renderItinerary();
-    }
-
-    // Reset Modal Controls
-    function openResetModal() {
-      const modal = document.getElementById('resetModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResetModal() {
-      const modal = document.getElementById('resetModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmReset() {
-      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-      saveToStorage();
-      closeResetModal();
-      renderItinerary();
-      showToast('已重置回預設行程');
-    }
-
-    // Export / Import JSON
-    function exportJSON() {
-      try {
-        const dataStr = JSON.stringify(items, null, 2);
-        const blob = new Blob([dataStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `tokyo-fuji-kamakura-2026-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('已匯出 JSON 備份檔案');
-      } catch (e) {
-        showToast('匯出失敗，請稍後再試');
-      }
-    }
-
-    function importJSON(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].day && parsed[0].title) {
-            items = parsed;
-            saveToStorage();
-            renderItinerary();
-            showToast(`成功匯入 ${parsed.length} 筆行程資料`);
-          } else {
-            showToast('JSON 格式不正確，請確認檔案');
-          }
-        } catch (err) {
-          showToast('無法解析 JSON 檔案');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    // Clipboard Copy (iframe-safe using execCommand)
     function copyText(text, successMsg = '已複製到剪貼簿') {
       const textarea = document.createElement('textarea');
       textarea.value = text;
@@ -1088,7 +587,6 @@
       document.body.removeChild(textarea);
     }
 
-    // Toast Helper
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1098,10 +596,9 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2400);
+      }, 2200);
     }
 
-    // Escaping Helpers
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -1119,7 +616,6 @@
       return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
-    // Start app
     window.onload = init;
   </script>
 </body>
