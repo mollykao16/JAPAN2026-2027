@@ -84,7 +84,6 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
     <div class="card"><b>12/27（日）</b><small>CI222</small><small>松山 18:25 → 羽田 22:15</small></div>
     <div class="card"><b>1/2（六）</b><small>CI221</small><small>羽田 14:15 → 松山 17:15</small></div>
   </div>
-  <p class="note">住宿：12/28 住民宿，其餘住朋友家（西谷）。</p>
 </section>
 
 <section id="days"></section>
@@ -97,7 +96,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
 var M=function(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)};
 var L=function(u){return ' <a class="map" href="'+u+'" target="_blank" rel="noopener">地圖</a>'};
 var days=[
-{id:"d1227",d:"12/27",w:"日",t:"抵達日本",stay:"",items:[]},
+{id:"d1227",d:"12/27",w:"日",t:"抵達日本",stay:"",items:[
+ ["航班","松山 18:25 → 羽田 22:15"]]},
 {id:"d1228",d:"12/28",w:"一",t:"富士山周邊溜達（自駕）",stay:"Nishiura stay Naka Fuji 西裏ステイ なか富士",items:[
  ["景點","路線順序當天決定<br>1. 富士山全景纜車・天上山公園"+L(M("河口湖 富士山パノラマロープウェイ"))+"<br>2. 忍野村忍野八海"+L(M("忍野八海"))+"<br>3. 河口湖大石公園"+L("https://maps.app.goo.gl/aMrPu7DrgufXZHi16")],
  ["午餐","河口湖旁 紅葉亭（葷素餐廳，營業時間 10:30–17:00）","https://maps.app.goo.gl/wvxFcxRpY4i5x4g76?g_st=il"],
@@ -125,7 +125,7 @@ var days=[
  ["午餐、晚餐","待定，當天再決定"],
  ["素食餐廳名單","1. vege sowaka（10:00–15:30，週三公休）"+L("https://maps.app.goo.gl/MQaCSDdPiCJTN3mr5")+"<br>2. 御成横丁（12:00–15:00，17:00–20:00）"+L("https://maps.app.goo.gl/ekbTeRzU44itLtEg6")+"<br>3. Cotonoha（11:00–17:00，週三四公休）"+L("https://maps.app.goo.gl/F7Zye4wHfwnHzhuJ6")+"<br>4. Magokoro 麻心（11:30–19:00，週一公休）"+L("https://maps.app.goo.gl/s4FPZ61Xq7CttaEr7")]]},
 {id:"d0102",d:"1/2",w:"六",t:"返台",stay:"",items:[
- ["羽田機場","14:15 起飛（CI221），17:15 抵達台北松山",M("羽田空港 第3ターミナル")]]}
+ ["航班","羽田 14:15 → 松山 17:15"]]}
 ];
 var nav=document.getElementById("nav"),box=document.getElementById("days"),h="";
 nav.innerHTML='<a href="#info">航班</a>'+days.map(function(x){return '<a href="#'+x.id+'"><b>'+x.d+'</b> '+x.w+'</a>'}).join("");
